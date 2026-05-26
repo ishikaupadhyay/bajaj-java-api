@@ -22,4 +22,18 @@ public class BFHLController {
         ResponseDTO response = bfhlService.processData(requestDTO);
         return ResponseEntity.ok(response);
     }
+
+    @org.springframework.web.bind.annotation.GetMapping("/bfhl")
+    public ResponseEntity<java.util.Map<String, Object>> getOperationCode() {
+        java.util.Map<String, Object> response = new java.util.HashMap<>();
+        response.put("operation_code", 1);
+        return ResponseEntity.ok(response);
+    }
+
+    @org.springframework.web.bind.annotation.GetMapping("/health")
+    public ResponseEntity<java.util.Map<String, Object>> getHealth() {
+        java.util.Map<String, Object> response = new java.util.HashMap<>();
+        response.put("status", "UP");
+        return ResponseEntity.ok(response);
+    }
 }
